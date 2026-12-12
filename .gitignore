@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.cache/
+.venv/
+# Microsoft Word documents and templates
+*.[dD][oO][cC]
+*.[dD][oO][cC][xX]
+*.[dD][oO][cC][mM]
+*.[dD][oO][tT]
+*.[dD][oO][tT][xX]
+*.[dD][oO][tT][mM]

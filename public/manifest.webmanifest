@@ -1,0 +1,11 @@
+{
+  "name": "Point & Learn Chinese",
+  "short_name": "Point & Learn",
+  "description": "Point the camera at an object, then listen to, say and write its Chinese word.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f8fa",
+  "theme_color": "#1d3658"
+}

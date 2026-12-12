@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Point & Learn">
+  <title>Point & Learn</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Runs before the app module so it can catch a module that fails to load
+    // (for example an old cached page pointing at a bundle that no longer
+    // exists). It turns the boot panel below into an explanation and a Reload
+    // button instead of leaving an empty white page.
+    (function () {
+      var failed = false;
+      window.__appStarted = false;
+
+      function showError(text) {
+        if (window.__appStarted || failed) return;
+        failed = true;
+        var screen = document.getElementById("boot-screen");
+        var message = document.getElementById("boot-message");
+        var button = document.getElementById("boot-reload");
+        if (screen) screen.setAttribute("aria-busy", "false");
+        if (message) message.textContent = text;
+        if (button) button.hidden = false;
+      }
+      window.__showBootError = showError;
+
+      // Reload once with a fresh query string so the browser fetches the
+      // current HTML; only show the error if that also fails.
+      function reloadOnce() {
+        try {
+          if (sessionStorage.getItem("point-and-learn.boot-reloaded") === "1") return false;
+          sessionStorage.setItem("point-and-learn.boot-reloaded", "1");
+        } catch (error) {
+          return false;
+        }
+        var url = new URL(location.href);
+        url.searchParams.set("reload", String(Date.now()));
+        location.replace(url.toString());
+        return true;
+      }
+
+      window.addEventListener("error", function (event) {
+        if (event.target && event.target !== window && event.target.tagName === "SCRIPT") {
+          if (!reloadOnce()) showError("The app files could not be loaded. Check your connection, then reload.");
+        }
+      }, true);
+
+      window.addEventListener("error", function (event) {
+        if (event.target === window && !window.__appStarted) {
+          showError("The app stopped while starting. Reload to try again.");
+        }
+      });
+
+      window.addEventListener("unhandledrejection", function () {
+        if (!window.__appStarted) showError("The app stopped while starting. Reload to try again.");
+      });
+
+      setTimeout(function () {
+        if (!window.__appStarted) {
+          showError("The app is taking longer than usual to start. Check your connection, then reload.");
+        }
+      }, 12000);
+
+      document.addEventListener("click", function (event) {
+        if (event.target && event.target.id === "boot-reload") location.reload();
+      });
+    })();
+  </script>
+</head>
+<body>
+  <main id="app">
+    <!-- Shown only until app.js renders. The styles are inline so the panel
+         still looks right when the stylesheet is the part that failed. -->
+    <section id="boot-screen" aria-live="polite" aria-busy="true"
+      style="max-width:600px;margin:0 auto;padding:32px 4px;font:16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:#172033">
+      <h1 style="margin:0 0 8px;font-size:24px;letter-spacing:-.02em">Point &amp; Learn</h1>
+      <p id="boot-message" style="margin:0 0 16px;color:#526074">Loading the app…</p>
+      <button id="boot-reload" type="button" hidden
+        style="min-height:44px;padding:10px 18px;border:0;border-radius:6px;background:#1d65a6;color:#fff;font:inherit;font-weight:700;cursor:pointer">Reload</button>
+      <noscript>
+        <p style="margin:0 0 16px;color:#7e3021;font-weight:700">Point &amp; Learn needs JavaScript. Turn it on in your browser, then reload this page.</p>
+      </noscript>
+      <p style="margin:24px 0 0;color:#647186;font-size:13px">The camera needs HTTPS or localhost. See the README’s “Run it locally” section.</p>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
