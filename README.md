@@ -1,12 +1,12 @@
 # AI Chinese Learning
 
-Developed by a team of two. This private copy omits individual names.
+[**Live demo**](https://bill-yeung.github.io/AI-Chinese-Learning/) · [Try the word for cup without a camera](https://bill-yeung.github.io/AI-Chinese-Learning/?word=cup)
+
+Developed by a team of two.
 
 Point your camera at an everyday object, see its Chinese word, listen to it, say it and get each syllable checked, then write it with your finger. The camera follows your fingertip and checks each stroke as you write it.
 
 The app targets desktop and laptop browsers on Windows and macOS. Everything runs in the browser, with no server-side code or account. Camera images stay on the device. See [Pronunciation check](#4-pronunciation-check-pronunciationjs-speechjs) for the optional browser speech service.
-
-
 
 ## How to use it
 
